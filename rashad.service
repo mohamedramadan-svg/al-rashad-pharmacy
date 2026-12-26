@@ -1,0 +1,17 @@
+[Unit]
+Description=Al Rashad Pharmacy
+After=network.target
+[Service]
+User=rashad
+Group=rashad
+WorkingDirectory=/opt/rashad
+EnvironmentFile=/etc/rashad.env
+ExecStart=/usr/bin/python3 /opt/rashad/server.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/rashad
+PrivateTmp=true
+[Install]
+WantedBy=multi-user.target
